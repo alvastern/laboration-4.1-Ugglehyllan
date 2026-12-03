@@ -18,7 +18,6 @@
                 <ul>
                     <li><a href="../index.html">Hem</a></li>
                     <li><a href="bocker.html">Böcker</a></li>
-                    <li><a href="../index.html#om-oss">Om oss</a></li>
                     <li><a href="nyheter.html">Nyheter</a></li>
                     <li><a href="bestall.html" aria-current="page">Beställ</a></li>
                     <li><a href="ai.html">AI-användning</a></li>
@@ -32,25 +31,40 @@
         <p class="intro">Välj titel och antal exemplar. Vill du beställa flera olika titlar kan du ange de övriga titlarna och antalet exemplar i meddelandefältet.</p>
 
         <form class="order-form" id="bestallningsformular" aria-label="Beställningsförfrågan" aria-describedby="formularinfo">
-            <p class="form-note" id="formularinfo">Det här är ett demoformulär för laborationen. Skickaknappen aktiveras i nästa moment.</p>
+            <fieldset class="order-books" aria-describedby="bokval-info">
+                <legend>Böcker och antal</legend>
+                <p id="bokval-info">Ange hur många exemplar du vill ha av varje titel. Lämna 0 för övriga böcker.</p>
 
-            <div class="form-field">
-                <label for="boktitel">Bok</label>
-                <select id="boktitel" name="boktitel" required>
-                    <option value="">Välj en bok</option>
-                    <option value="bok-1">Harry Potter och de vises sten</option>
-                    <option value="bok-2">Harry Potter och Hemligheternas kammare</option>
-                    <option value="bok-3">Harry Potter och fången från Azkaban</option>
-                    <option value="bok-4">Harry Potter och den flammande bägaren</option>
-                    <option value="bok-5">Harry Potter och Fenixorden</option>
-                    <option value="bok-6">Harry Potter och Halvblodsprinsen</option>
-                </select>
-            </div>
+                <div class="form-field">
+                    <label for="antal-bok-1">Harry Potter och de vises sten</label>
+                    <input type="number" id="antal-bok-1" name="antal_bok_1" min="0" step="1" value="0" required>
+                </div>
 
-            <div class="form-field">
-                <label for="antal">Antal exemplar</label>
-                <input type="number" id="antal" name="antal" min="1" value="1" required>
-            </div>
+                <div class="form-field">
+                    <label for="antal-bok-2">Harry Potter och Hemligheternas kammare</label>
+                    <input type="number" id="antal-bok-2" name="antal_bok_2" min="0" step="1" value="0" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="antal-bok-3">Harry Potter och fången från Azkaban</label>
+                    <input type="number" id="antal-bok-3" name="antal_bok_3" min="0" step="1" value="0" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="antal-bok-4">Harry Potter och den flammande bägaren</label>
+                    <input type="number" id="antal-bok-4" name="antal_bok_4" min="0" step="1" value="0" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="antal-bok-5">Harry Potter och Fenixorden</label>
+                    <input type="number" id="antal-bok-5" name="antal_bok_5" min="0" step="1" value="0" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="antal-bok-6">Harry Potter och Halvblodsprinsen</label>
+                    <input type="number" id="antal-bok-6" name="antal_bok_6" min="0" step="1" value="0" required>
+                </div>
+            </fieldset>
 
             <div class="form-field">
                 <label for="namn">Namn</label>
@@ -60,11 +74,6 @@
             <div class="form-field">
                 <label for="epost">E-post</label>
                 <input type="email" id="epost" name="epost" autocomplete="email" required>
-            </div>
-
-            <div class="form-field">
-                <label for="meddelande">Meddelande (valfritt)</label>
-                <textarea id="meddelande" name="meddelande" rows="5"></textarea>
             </div>
 
             <button class="button" type="submit" disabled>Skicka beställningsförfrågan</button>
