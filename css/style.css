@@ -107,6 +107,8 @@ img {
   background: var(--surface);
 }
 
+/* Sidhuvud och sidfot */
+
 .site-header,
 .site-footer {
   background: var(--espresso);
@@ -161,6 +163,8 @@ img {
   margin: 0;
 }
 
+/* Startsida och kort */
+
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
@@ -175,7 +179,7 @@ img {
   max-width: 48ch;
 }
 
-.hero img {
+.hero > img {
   width: min(100%, 15rem);
   height: auto;
   justify-self: center;
@@ -229,6 +233,8 @@ img {
   margin-top: 1rem;
 }
 
+/* Knappar */
+
 .button {
   display: inline-block;
   padding: 0.7rem 1rem;
@@ -249,30 +255,79 @@ img {
   background: #6b5b51;
 }
 
+/* Beställningsformulär */
+
 .order-form {
   display: grid;
-  gap: 1rem;
-  max-width: 42rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 46rem;
   padding: clamp(1rem, 4vw, 2rem);
   border: 1px solid var(--border);
   border-radius: 0.8rem;
   background: var(--surface);
+  box-shadow: 0 0.5rem 1.5rem rgb(43 26 19 / 8%);
+}
+
+.form-note,
+.order-books,
+.order-form > .form-field:has(textarea),
+.order-form > .button {
+  grid-column: 1 / -1;
 }
 
 .form-note {
   margin: 0;
   padding: 0.75rem 1rem;
+  border-left: 4px solid #526b4c;
   border-radius: 0.35rem;
   background: var(--sage);
 }
 
+.order-books {
+  min-width: 0;
+  margin: 0;
+  padding: 0.75rem clamp(0.75rem, 3vw, 1.25rem) 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--paper);
+}
+
+.order-books legend {
+  padding-inline: 0.35rem;
+  color: var(--espresso);
+  font-family: Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.order-books > p {
+  margin: 0 0 0.75rem;
+  font-size: 0.95rem;
+}
+
 .form-field {
   display: grid;
-  gap: 0.3rem;
+  min-width: 0;
+  gap: 0.35rem;
 }
 
 .form-field label {
   font-weight: 650;
+}
+
+.order-books .form-field {
+  grid-template-columns: minmax(0, 1fr) 4.5rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 0.65rem;
+  border-top: 1px solid var(--border);
+}
+
+.order-books label {
+  overflow-wrap: anywhere;
+  line-height: 1.35;
 }
 
 .form-field input,
@@ -280,7 +335,8 @@ img {
 .form-field textarea {
   width: 100%;
   min-width: 0;
-  padding: 0.65rem;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.7rem;
   border: 1px solid #856e5e;
   border-radius: 0.35rem;
   background: #fff;
@@ -288,29 +344,37 @@ img {
   font: inherit;
 }
 
-.form-field input[type="number"] {
-  max-width: 8rem;
+.order-books input[type="number"] {
+  padding-inline: 0.4rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
 }
 
 .form-field textarea {
   resize: vertical;
 }
 
-.order-form .button {
+.order-form > .button {
   justify-self: start;
+  max-width: 100%;
 }
 
 @media (max-width: 38rem) {
-  .hero {
-    grid-template-columns: 1fr;
-  }
-
-  .hero img {
-    justify-self: start;
-  }
-
   .header-inner {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .order-form {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .order-form > .button {
+    width: 100%;
   }
 }
